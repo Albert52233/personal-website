@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
+import Architecture from "@/components/Architecture";
 import { projects } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -103,6 +104,7 @@ export default async function ProjectPage({
         <p className="evidence-caption">
           Conceptual architecture based on the project description.
         </p>
+        {project.slug === "cloud-gallery" && <Architecture />}
       </section>
       <section className="case-section">
         <p className="eyebrow">03 / ENGINEERING DECISIONS</p>

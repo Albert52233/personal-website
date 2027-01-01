@@ -25,10 +25,15 @@ npm run start
 - `src/app/page.tsx`: homepage introduction, education, skills, and availability.
 - `public/resume.pdf`: downloadable résumé. Keep role availability, education, and dates current when replacing it.
 - `public/me.jpg`: personal photograph.
+- `public/fonts/`: locally hosted Hanken Grotesk and its SIL Open Font License.
 - `src/app/globals.css`: responsive layout, colors, typography, and visual illustrations.
 - `src/app/layout.tsx`, `src/app/opengraph-image.tsx`, `src/app/sitemap.ts`: metadata, social preview, and search indexing.
 
-Project detail pages are generated from the shared data at `/projects/[slug]`. The project listing supports category filters. The homepage architecture diagram supports mouse and keyboard interaction. Navigation collapses into a toggle menu on narrow screens. Personal pages remain at `/photo` and `/cues`.
+Project detail pages are generated from the shared data at `/projects/[slug]`. The project listing supports category filters. The Cloud Gallery detail page includes an architecture diagram with mouse and keyboard interaction. Navigation collapses into a toggle menu on narrow screens. Personal pages remain at `/photo` and `/cues`.
+
+## Design
+
+The layout follows the requested direction of wenhaochai.com: a white background, Hanken Grotesk typography, a portrait and biography, understated blue links, compact sections, and a dark footer. Text, photographs, project descriptions, and illustrations are Albert’s own content. The homepage Life section reads images already available in `public/cues`; add or remove local collection images there and rebuild to update the strip.
 
 ## Content sources
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Albert Zhang — Software Engineer",
     description:
-      "From interface to infrastructure. Explore my projects, engineering experience, and the systems behind them.",
+      "Software engineering, backend systems, and applied AI. Explore my projects, experience, and background at UC Berkeley.",
     type: "website",
     locale: "en_US",
     siteName: "Albert Zhang",
@@ -28,6 +28,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/HankenGrotesk.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <ThemeProvider>
           <AppLayout>{children}</AppLayout>

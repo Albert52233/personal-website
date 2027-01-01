@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 export const alt =
-  "Albert Zhang — Software Engineer. From interface to infrastructure.";
+  "Albert Zhang — Software Engineer. Backend, full-stack, and applied AI.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function Image() {
@@ -15,8 +15,8 @@ export default async function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: "#f6f7f2",
-        color: "#202c29",
+        background: "#ffffff",
+        color: "#202124",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -36,8 +36,8 @@ export default async function Image() {
           flexDirection: "column",
         }}
       >
-        <span>From interface</span>
-        <span style={{ color: "#416854" }}>to infrastructure.</span>
+        <span>Albert Zhang</span>
+        <span style={{ color: "#1967d2" }}>Software engineer.</span>
       </div>
       <div
         style={{
