@@ -4,7 +4,7 @@ A Next.js portfolio for full-time software engineering opportunities. The site p
 
 ## Run locally
 
-Use Node.js 20.9 or newer and npm.
+Use Node.js 22.13 or newer and npm (the owner session and storage SDKs require this runtime).
 
 ```sh
 npm ci
