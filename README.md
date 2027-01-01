@@ -43,4 +43,10 @@ Project descriptions and internship outcomes come from the existing résumé, wi
 
 The app uses the existing Next.js server workflow and can deploy through the repository's current hosting provider. Review a branch or hosting preview before merging: pushing to a connected production branch may publish the site.
 
-The existing cue photo API writes to the server filesystem. It requires a writable, persistent runtime for uploads to survive; that behavior is inherited from the original site.
+## Cue photo management
+
+The public `/cues` page is read-only. Owner uploads live at the unlinked `/admin/cues` page and require password sign-in. On Vercel, new images are stored in a public Blob store; locally, they use the Git-ignored `.data/cues` directory.
+
+Before enabling uploads, set the server-only `CUE_ADMIN_PASSWORD` and connect Vercel Blob. See [owner setup](docs/cue-owner-setup.md) for the exact steps, upload limits, and security behavior. Missing configuration disables uploads.
+
+After a production build, run `npm run test:cues` for the access-control and upload integration tests.
