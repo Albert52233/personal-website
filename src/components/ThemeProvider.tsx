@@ -11,10 +11,10 @@ export default function ThemeProvider({
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#f3a6b3",
-          borderRadius: 14,
-          fontFamily:
-            'ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto',
+          colorPrimary: "#1967d2",
+          colorTextSecondary: "#5f6368",
+          borderRadius: 6,
+          fontFamily: '"Hanken Grotesk", Arial, sans-serif',
         },
         algorithm: theme.defaultAlgorithm,
       }}

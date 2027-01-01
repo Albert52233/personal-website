@@ -1,24 +1,17 @@
 import { NextResponse } from "next/server";
-import path from "path";
-import { readdir } from "fs/promises";
-
+import { cuePhotos } from "@/lib/server/cue-storage";
 export const runtime = "nodejs";
-
+export const dynamic = "force-dynamic";
 export async function GET() {
-  const dir = path.join(process.cwd(), "public", "cues");
-
-  let files: string[] = [];
   try {
-    files = await readdir(dir);
+    return NextResponse.json(
+      { photos: await cuePhotos() },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
-    return NextResponse.json({ photos: [] });
+    return NextResponse.json(
+      { error: "The collection is temporarily unavailable." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
   }
-
-  const photos = files
-    .filter((f) => /\.(jpg|jpeg|png|webp|gif)$/i.test(f))
-    .sort()
-    .reverse()
-    .map((f) => `/cues/${f}`);
-
-  return NextResponse.json({ photos });
 }
