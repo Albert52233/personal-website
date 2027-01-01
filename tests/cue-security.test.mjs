@@ -14,9 +14,10 @@ let storage;
 let app;
 let unconfigured;
 let hosted;
+let oidc;
 let cookie;
 let png;
-async function startServer(configured, hosted = false) {
+async function startServer(configured, hosted = false, oidc = false) {
   const socket = createServer();
   socket.listen(0, "127.0.0.1");
   await once(socket, "listening");
@@ -28,6 +29,8 @@ async function startServer(configured, hosted = false) {
     CUE_ADMIN_PASSWORD: configured ? password : "",
     CUE_UPLOAD_DIR: storage,
     BLOB_READ_WRITE_TOKEN: "",
+    BLOB_STORE_ID: oidc ? "store_test" : "",
+    VERCEL_OIDC_TOKEN: oidc ? "test-oidc-token" : "",
     VERCEL: hosted ? "1" : "",
   };
   const child = spawn(
@@ -55,7 +58,7 @@ async function startServer(configured, hosted = false) {
     if (child.exitCode !== null)
       throw new Error(`Test server failed: ${output}`);
     try {
-      const response = await fetch(`${server.url}/api/cues/photos`);
+      const response = await fetch(`${server.url}/admin/cues`);
       if (response.ok) return server;
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 100));
@@ -89,6 +92,7 @@ before(async () => {
   unconfigured = await startServer(false);
   app = await startServer(true);
   hosted = await startServer(true, true);
+  oidc = await startServer(true, true, true);
   const response = await fetch(`${app.url}/api/cues/owner/login`, {
     method: "POST",
     headers: { ...headers(app), "Content-Type": "application/json" },
@@ -162,7 +166,26 @@ test("Vercel uploads stay disabled until persistent storage is connected", async
     await fetch(`${hosted.url}/admin/cues`, { headers: { Cookie: cookie } })
   ).text();
   assert.match(html, /Connect photo storage/);
-  assert.match(html, /disabled=""/);
+  const picker = html.match(/<input[^>]*id="cue-files"[^>]*>/)?.[0];
+  assert(picker);
+  assert(
+    !picker.includes('disabled=""'),
+    "Local file selection works before storage setup",
+  );
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Upload photos<\/button>/);
+});
+
+test("automatic Vercel Blob credentials enable owner uploads without a read-write token", async () => {
+  // Only inspect the owner page. These test credentials must never call Blob.
+  const html = await (
+    await fetch(`${oidc.url}/admin/cues`, { headers: { Cookie: cookie } })
+  ).text();
+  assert(!html.includes("Connect photo storage"));
+  const picker = html.match(/<input[^>]*id="cue-files"[^>]*>/)?.[0];
+  assert(picker);
+  assert(!picker.includes('disabled=""'));
+  assert.match(html, /<button[^>]*>Upload photos<\/button>/);
+  assert(!html.match(/<button[^>]*disabled=""[^>]*>Upload photos<\/button>/));
 });
 
 test("anonymous and invalid sessions cannot write files", async () => {

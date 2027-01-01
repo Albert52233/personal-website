@@ -8,8 +8,14 @@ export function cueUploadDirectory() {
     process.env.CUE_UPLOAD_DIR || path.join(process.cwd(), ".data", "cues")
   );
 }
+export function cueBlobConfigured() {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN ||
+    (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN),
+  );
+}
 export function cueStorageReady() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN) || !process.env.VERCEL;
+  return cueBlobConfigured() || !process.env.VERCEL;
 }
 export const uploadedFilename =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png|webp|gif)$/;
@@ -35,7 +41,7 @@ async function imageFiles(directory: string) {
   }
 }
 async function uploadedPhotos() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  if (cueBlobConfigured()) {
     const photos: { url: string; uploadedAt: Date }[] = [];
     let cursor: string | undefined;
     do {
@@ -72,7 +78,7 @@ export async function saveCuePhotos(
 ) {
   if (!cueStorageReady()) throw new Error("Storage is not configured");
   const saved: string[] = [];
-  const remote = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  const remote = cueBlobConfigured();
   if (!remote) await mkdir(cueUploadDirectory(), { recursive: true });
   try {
     for (const photo of photos) {

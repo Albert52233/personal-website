@@ -5,6 +5,7 @@ import {
   cueUploadDirectory,
   uploadedFilename,
   cueContentTypes,
+  cueBlobConfigured,
 } from "@/lib/server/cue-storage";
 export const runtime = "nodejs";
 export async function GET(
@@ -14,7 +15,7 @@ export async function GET(
   const { filename } = await params;
   if (
     process.env.VERCEL ||
-    process.env.BLOB_READ_WRITE_TOKEN ||
+    cueBlobConfigured() ||
     !uploadedFilename.test(filename)
   )
     return new NextResponse(null, { status: 404 });
