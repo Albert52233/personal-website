@@ -11,8 +11,9 @@ export default function ThemeProvider({
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#f3a6b3",
-          borderRadius: 14,
+          colorPrimary: "#365b46",
+          colorTextSecondary: "#59665f",
+          borderRadius: 6,
           fontFamily:
             'ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto',
         },

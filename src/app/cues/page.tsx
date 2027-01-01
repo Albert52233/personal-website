@@ -34,7 +34,7 @@ export default function CueCollectionPage() {
 
       message.success("Uploaded!");
       await loadPhotos();
-    } catch (e) {
+    } catch {
       message.error("Upload failed.");
     } finally {
       setUploading(false);
@@ -42,11 +42,11 @@ export default function CueCollectionPage() {
   }
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="container page-section">
       <Title level={2} style={{ marginBottom: 8 }}>
         cue collection
       </Title>
-      <Paragraph type="secondary" style={{ marginBottom: 16 }}>
+      <Paragraph type="secondary" style={{ marginBottom: 16, color: "var(--muted)" }}>
         upload and browse all my pool cue pictures.
       </Paragraph>
 
@@ -78,7 +78,7 @@ export default function CueCollectionPage() {
 
       {/* Grid */}
       {photos.length === 0 ? (
-        <Paragraph type="secondary">no cue photos yet — upload your first one ✨</Paragraph>
+        <Paragraph type="secondary" style={{ color: "var(--muted)" }}>no cue photos yet — upload your first one ✨</Paragraph>
       ) : (
         <div
           style={{
